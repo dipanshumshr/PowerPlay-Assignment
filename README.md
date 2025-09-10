@@ -85,3 +85,32 @@ All interactions with the GitHub API are managed by **TanStack Query**, which is
 ### 3. Performance Optimization
 - **React.memo:** The `RepoCard` component is wrapped in `React.memo`. This prevents all 30 cards from re-rendering every time the user types a character in the search box, which would otherwise be a significant performance bottleneck.  
 - **Debouncing:** The search input is debounced to ensure API calls are only made when the user has paused typing. This conserves GitHub API rate limits and provides a smoother user experience.  
+
+
+
+---
+
+## ⚖️ Trade-offs
+
+### Zustand vs. Redux Toolkit or Context API
+- **Decision:** I chose **Zustand** for its simplicity and minimal boilerplate.  
+- **Trade-off:** For a larger application with more complex state transitions and middleware needs, **Redux Toolkit** might have provided a more structured (but more verbose) solution. Compared to React's built-in **Context API**, Zustand offers superior performance out-of-the-box by preventing re-renders of components that don't use a specific piece of state.  
+
+### localStorage for Persistence
+- **Decision:** Using **localStorage** is simple and requires no backend.  
+- **Trade-off:** Bookmarks are tied to a single browser on a single device. A full-stack solution would store bookmarks in a backend database, allowing them to sync across devices for a logged-in user.  
+
+### Plain CSS vs. a UI Library
+- **Decision:** I used **plain CSS** to keep the project lightweight and dependency-free.  
+- **Trade-off:** This provides maximum control but requires more time and effort for styling. Using a utility-first framework like **Tailwind CSS** or a component library like **MUI** would have significantly sped up development but would also have added to the bundle size and introduced another dependency.  
+
+---
+
+## 🔮 Possible Next Steps
+
+- **Pagination or Infinite Scroll:** The app currently shows only the first 30 results. Add pagination buttons or infinite scroll to load more repositories.  
+- **Authentication with GitHub:** Implement OAuth to allow users to sign in with GitHub. This would increase the API rate limit (from 60 → 5,000 requests/hour) and enable user-specific features.  
+- **Backend Storage for Bookmarks:** With authentication, bookmarks could be saved to a backend database (e.g., Firebase Firestore, Supabase) instead of localStorage, syncing across devices.  
+- **Advanced Filtering and Sorting:** Add UI controls to sort repositories by stars, forks, last updated, and filter by language.  
+- **Unit and Integration Testing:** Introduce **Vitest** with React Testing Library to test components and hooks, ensuring long-term robustness and maintainability.  
+
